@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.sms.hotelmanagementsystem.GuestsController"
+      style="-fx-background-color: #000000;"
+      spacing="15">
+
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <!-- LEFT: Table -->
+    <VBox spacing="12" HBox.hgrow="ALWAYS">
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="👤 Guest Management"
+                   style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <HBox HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchField" promptText="Search guests..."
+                       style="-fx-background-color: #1a1a1a; -fx-text-fill: white; -fx-prompt-text-fill: #888; -fx-padding: 8 12 8 12; -fx-background-radius: 6; -fx-border-color: #e94560; -fx-border-radius: 6;"
+                       prefWidth="220"/>
+            <Button text="Search" onAction="#onSearchClick"
+                    style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-padding: 8 16 8 16; -fx-background-radius: 6; -fx-cursor: hand;"/>
+            <Button text="Clear" onAction="#onClearSearch"
+                    style="-fx-background-color: #333333; -fx-text-fill: white; -fx-padding: 8 16 8 16; -fx-background-radius: 6; -fx-cursor: hand;"/>
+        </HBox>
+
+        <HBox alignment="CENTER_RIGHT">
+            <Label fx:id="guestCountLabel" text="Showing 0 guests"
+                   style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+        </HBox>
+
+        <TableView fx:id="guestsTable" VBox.vgrow="ALWAYS"
+                   style="-fx-background-color: #1a1a1a; -fx-background-radius: 10;">
+            <columns>
+                <TableColumn fx:id="colId"         text="ID"          prefWidth="50"/>
+                <TableColumn fx:id="colFirstName"  text="First Name"  prefWidth="120"/>
+                <TableColumn fx:id="colLastName"   text="Last Name"   prefWidth="120"/>
+                <TableColumn fx:id="colEmail"      text="Email"       prefWidth="180"/>
+                <TableColumn fx:id="colPhone"      text="Phone"       prefWidth="120"/>
+                <TableColumn fx:id="colNationalId" text="National ID" prefWidth="120"/>
+            </columns>
+            <placeholder>
+                <Label text="No guests found." style="-fx-text-fill: white;"/>
+            </placeholder>
+        </TableView>
+
+    </VBox>
+
+    <!-- RIGHT: Detail Panel -->
+    <VBox spacing="12" style="-fx-background-color: #1a1a1a; -fx-background-radius: 10; -fx-padding: 20;"
+          prefWidth="280">
+
+        <Label fx:id="panelTitle" text="Guest Details"
+               style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+        <Separator style="-fx-background-color: #e94560;"/>
+
+        <VBox spacing="4">
+            <Label text="First Name" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+            <TextField fx:id="fieldFirstName" promptText="e.g. John"
+                       style="-fx-background-color: #FFFFFF; -fx-text-fill: Black; -fx-prompt-text-fill: #aaaaaa; -fx-padding: 8; -fx-background-radius: 6;"/>
+        </VBox>
+
+        <VBox spacing="4">
+            <Label text="Last Name" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+            <TextField fx:id="fieldLastName" promptText="e.g. Doe"
+                       style="-fx-background-color: #FFFFFF; -fx-text-fill: Black; -fx-prompt-text-fill: #aaaaaa; -fx-padding: 8; -fx-background-radius: 6;"/>
+        </VBox>
+
+        <VBox spacing="4">
+            <Label text="Email" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+            <TextField fx:id="fieldEmail" promptText="e.g. john@email.com"
+                       style="-fx-background-color: #FFFFFF; -fx-text-fill: Black; -fx-prompt-text-fill: #aaaaaa; -fx-padding: 8; -fx-background-radius: 6;"/>
+        </VBox>
+
+        <VBox spacing="4">
+            <Label text="Phone" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+            <TextField fx:id="fieldPhone" promptText="e.g. +1234567890"
+                       style="-fx-background-color: #FFFFFF; -fx-text-fill: Black; -fx-prompt-text-fill: #aaaaaa; -fx-padding: 8; -fx-background-radius: 6;"/>
+        </VBox>
+
+        <VBox spacing="4">
+            <Label text="National ID" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+            <TextField fx:id="fieldNationalId" promptText="e.g. ID123456"
+                       style="-fx-background-color: #FFFFFF; -fx-text-fill: Black; -fx-prompt-text-fill: #aaaaaa; -fx-padding: 8; -fx-background-radius: 6;"/>
+        </VBox>
+
+        <Label fx:id="validationLabel" text=""
+               style="-fx-text-fill: #e94560; -fx-font-size: 11px;" wrapText="true"/>
+
+        <VBox VBox.vgrow="ALWAYS"/>
+        <Separator style="-fx-background-color: #333333;"/>
+
+        <Button text="➕  Add Guest"    onAction="#onAddGuest"    maxWidth="Infinity"
+                style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10; -fx-background-radius: 6; -fx-cursor: hand;"/>
+        <Button text="✏️  Save Changes" onAction="#onSaveGuest"   maxWidth="Infinity"
+                style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10; -fx-background-radius: 6; -fx-cursor: hand;"/>
+        <Button text="🗑️  Delete Guest" onAction="#onDeleteGuest" maxWidth="Infinity"
+                style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10; -fx-background-radius: 6; -fx-cursor: hand;"/>
+        <Button text="🔄  Clear Form"   onAction="#onClearForm"   maxWidth="Infinity"
+                style="-fx-background-color: #333333; -fx-text-fill: white; -fx-font-size: 12px; -fx-padding: 8; -fx-cursor: hand;"/>
+
+    </VBox>
+
+</HBox>

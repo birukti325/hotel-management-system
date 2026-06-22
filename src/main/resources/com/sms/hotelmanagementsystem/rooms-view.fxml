@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.sms.hotelmanagementsystem.RoomsController"
+      style="-fx-background-color: #000000;"
+      spacing="15">
+
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <!-- LEFT: Table + Search -->
+    <VBox spacing="12" HBox.hgrow="ALWAYS">
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="🛏️ Room Management"
+                   style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <HBox HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchField" promptText="Search rooms..."
+                       style="-fx-background-color: #1a1a1a; -fx-text-fill: white; -fx-prompt-text-fill: #888; -fx-padding: 8 12 8 12; -fx-background-radius: 6; -fx-border-color: #e94560; -fx-border-radius: 6;"
+                       prefWidth="220"/>
+            <Button text="Search" onAction="#onSearchClick"
+                    style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-padding: 8 16 8 16; -fx-background-radius: 6; -fx-cursor: hand;"/>
+            <Button text="Clear" onAction="#onClearSearch"
+                    style="-fx-background-color: #333333; -fx-text-fill: white; -fx-padding: 8 16 8 16; -fx-background-radius: 6; -fx-cursor: hand;"/>
+        </HBox>
+
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="Filter:" style="-fx-text-fill: white; -fx-font-size: 12px;"/>
+            <ComboBox fx:id="filterType" promptText="All Types"
+                      style="-fx-background-color: #1a1a1a; -fx-text-fill: white; -fx-background-radius: 6;"
+                      onAction="#onFilterChange"/>
+            <ComboBox fx:id="filterStatus" promptText="All Status"
+                      style="-fx-background-color: #1a1a1a; -fx-text-fill: white; -fx-background-radius: 6;"
+                      onAction="#onFilterChange"/>
+            <HBox HBox.hgrow="ALWAYS"/>
+            <Label fx:id="roomCountLabel" text="Showing 0 rooms"
+                   style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+        </HBox>
+
+        <TableView fx:id="roomsTable" VBox.vgrow="ALWAYS"
+                   style="-fx-background-color: #1a1a1a; -fx-background-radius: 10;">
+            <columns>
+                <TableColumn fx:id="colNumber" text="Room #"     prefWidth="80"/>
+                <TableColumn fx:id="colType"   text="Type"       prefWidth="100"/>
+                <TableColumn fx:id="colPrice"  text="Price/Night" prefWidth="110"/>
+                <TableColumn fx:id="colStatus" text="Status"     prefWidth="110"/>
+                <TableColumn fx:id="colFloor"  text="Floor"      prefWidth="70"/>
+            </columns>
+            <placeholder>
+                <Label text="No rooms found." style="-fx-text-fill: white;"/>
+            </placeholder>
+        </TableView>
+
+    </VBox>
+
+    <!-- RIGHT: Detail Panel -->
+    <VBox spacing="12" style="-fx-background-color: #1a1a1a; -fx-background-radius: 10; -fx-padding: 20;"
+          prefWidth="280">
+
+        <Label fx:id="panelTitle" text="Room Details"
+               style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+        <Separator style="-fx-background-color: #e94560;"/>
+
+        <VBox spacing="4">
+            <Label text="Room Number" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+            <TextField fx:id="fieldRoomNumber" promptText="e.g. 101"
+                       style="-fx-background-color: #FFFFFF; -fx-text-fill: Black; -fx-prompt-text-fill: #aaaaaa; -fx-padding: 8; -fx-background-radius: 6;"/>
+        </VBox>
+
+        <VBox spacing="4">
+            <Label text="Room Type" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+            <ComboBox fx:id="fieldType" maxWidth="Infinity"
+                      style="-fx-background-color: #FFFFFF; -fx-text-fill: White; -fx-background-radius: 6;"/>
+        </VBox>
+
+        <VBox spacing="4">
+            <Label text="Floor" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+            <TextField fx:id="fieldFloor" promptText="e.g. 1"
+                       style="-fx-background-color: #FFFFFF; -fx-text-fill: Black; -fx-prompt-text-fill: #aaaaaa; -fx-padding: 8; -fx-background-radius: 6;"/>
+        </VBox>
+
+        <VBox spacing="4">
+            <Label text="Price Per Night ($)" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+            <TextField fx:id="fieldPrice" promptText="e.g. 99.99"
+                       style="-fx-background-color: #FFFFFF; -fx-text-fill: Black; -fx-prompt-text-fill: #aaaaaa; -fx-padding: 8; -fx-background-radius: 6;"/>
+        </VBox>
+
+        <VBox spacing="4">
+            <Label text="Status" style="-fx-text-fill: white; -fx-font-size: 11px;"/>
+            <ComboBox fx:id="fieldStatus" maxWidth="Infinity"
+                      style="-fx-background-color: #FFFFFF; -fx-text-fill: white; -fx-background-radius: 6;"/>
+        </VBox>
+
+        <Label fx:id="validationLabel" text=""
+               style="-fx-text-fill: #e94560; -fx-font-size: 11px;" wrapText="true"/>
+
+        <VBox VBox.vgrow="ALWAYS"/>
+        <Separator style="-fx-background-color: #333333;"/>
+
+        <Button text="➕  Add Room"     onAction="#onAddRoom"    maxWidth="Infinity"
+                style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10; -fx-background-radius: 6; -fx-cursor: hand;"/>
+        <Button text="✏️  Save Changes" onAction="#onSaveRoom"   maxWidth="Infinity"
+                style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10; -fx-background-radius: 6; -fx-cursor: hand;"/>
+        <Button text="🗑️  Delete Room"  onAction="#onDeleteRoom" maxWidth="Infinity"
+                style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10; -fx-background-radius: 6; -fx-cursor: hand;"/>
+        <Button text="🔄  Clear Form"   onAction="#onClearForm"  maxWidth="Infinity"
+                style="-fx-background-color: #333333; -fx-text-fill: white; -fx-font-size: 12px; -fx-padding: 8; -fx-cursor: hand;"/>
+
+    </VBox>
+
+</HBox>

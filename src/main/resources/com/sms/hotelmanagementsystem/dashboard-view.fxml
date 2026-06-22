@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="rootPane"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.sms.hotelmanagementsystem.DashboardController"
+            style="-fx-background-color: #000000;">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox spacing="10" style="-fx-background-color: #111111; -fx-min-width: 200; -fx-padding: 20;">
+            <Label text="🏨 HMS" style="-fx-text-fill: #e94560; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <Label text="Hotel Management" style="-fx-text-fill: #aaaaaa; -fx-font-size: 11px;"/>
+            <Separator style="-fx-background-color: #e94560;"/>
+
+            <Button fx:id="btnDashboard" text="📊  Dashboard" onAction="#onDashboardClick"
+                    maxWidth="Infinity" style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10; -fx-cursor: hand; -fx-background-radius: 6;"/>
+            <Button fx:id="btnRooms" text="🛏️  Rooms" onAction="#onRoomsClick"
+                    maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10; -fx-cursor: hand; -fx-background-radius: 6;"/>
+            <Button fx:id="btnGuests" text="👤  Guests" onAction="#onGuestsClick"
+                    maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10; -fx-cursor: hand; -fx-background-radius: 6;"/>
+            <Button fx:id="btnBookings" text="📋  Bookings" onAction="#onBookingsClick"
+                    maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10; -fx-cursor: hand; -fx-background-radius: 6;"/>
+
+            <VBox VBox.vgrow="ALWAYS"/>
+
+            <Label fx:id="statusLabel" text="● System Ready"
+                   style="-fx-text-fill: #00ff88; -fx-font-size: 11px;"/>
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <!-- THIS is the full dashboard content we restore when clicking Dashboard -->
+        <VBox fx:id="dashboardContent" spacing="20" style="-fx-padding: 30; -fx-background-color: #000000;">
+
+            <!-- Top bar -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label fx:id="pageTitle" text="Dashboard Overview"
+                       style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+                <HBox HBox.hgrow="ALWAYS"/>
+                <Label fx:id="dateLabel" text=""
+                       style="-fx-text-fill: #aaaaaa; -fx-font-size: 12px;"/>
+            </HBox>
+
+            <!-- Stat Cards -->
+            <HBox spacing="15">
+                <VBox spacing="5" style="-fx-background-color: #1a1a1a; -fx-padding: 20; -fx-background-radius: 10; -fx-min-width: 160;">
+                    <Label text="Total Rooms" style="-fx-text-fill: #aaaaaa; -fx-font-size: 12px;"/>
+                    <Label fx:id="totalRoomsLabel" text="0"
+                           style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    <Label text="🛏️" style="-fx-font-size: 18px;"/>
+                </VBox>
+
+                <VBox spacing="5" style="-fx-background-color: #1a1a1a; -fx-padding: 20; -fx-background-radius: 10; -fx-min-width: 160;">
+                    <Label text="Available" style="-fx-text-fill: #aaaaaa; -fx-font-size: 12px;"/>
+                    <Label fx:id="availableRoomsLabel" text="0"
+                           style="-fx-text-fill: #00ff88; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    <Label text="✅" style="-fx-font-size: 18px;"/>
+                </VBox>
+
+                <VBox spacing="5" style="-fx-background-color: #1a1a1a; -fx-padding: 20; -fx-background-radius: 10; -fx-min-width: 160;">
+                    <Label text="Occupied" style="-fx-text-fill: #aaaaaa; -fx-font-size: 12px;"/>
+                    <Label fx:id="occupiedRoomsLabel" text="0"
+                           style="-fx-text-fill: #e94560; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    <Label text="🔴" style="-fx-font-size: 18px;"/>
+                </VBox>
+
+                <VBox spacing="5" style="-fx-background-color: #1a1a1a; -fx-padding: 20; -fx-background-radius: 10; -fx-min-width: 160;">
+                    <Label text="Total Guests" style="-fx-text-fill: #aaaaaa; -fx-font-size: 12px;"/>
+                    <Label fx:id="totalGuestsLabel" text="0"
+                           style="-fx-text-fill: #e94560; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    <Label text="👤" style="-fx-font-size: 18px;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Recent Activity -->
+            <VBox fx:id="contentArea" spacing="10" VBox.vgrow="ALWAYS"
+                  style="-fx-background-color: #1a1a1a; -fx-padding: 20; -fx-background-radius: 10;">
+                <Label text="Recent Activity"
+                       style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                <Label fx:id="activityLabel" text="No recent activity."
+                       style="-fx-text-fill: #aaaaaa; -fx-font-size: 13px;"/>
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>
